@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Día de la Abogada — Mi bailarina Favorita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --rosa-pastel: #fce4ec;
+      --rosa-suave: #f8bbd9;
+      --rosa-claro: #fff0f5;
+      --rosa-borde: #f4c2d7;
+      --rosa-romantico: #d81b60;
+      --rosa-profundo: #ad1457;
+      --dorado: #c9a87c;
+      --dorado-claro: #f5ebe0;
+      --blanco: #ffffff;
+      --rojo-suave: #c6285a;
+      --texto: #4a2c3d;
+      --glass: rgba(255, 255, 255, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --sombra: rgba(173, 20, 87, 0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--texto);
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.75;
+      background-color: var(--rosa-claro);
+      background-image:
+        linear-gradient(rgba(244, 194, 215, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 194, 215, 0.18) 1px, transparent 1px),
+        linear-gradient(160deg, #fff5f8 0%, #fce4ec 30%, #f8d7e8 60%, #fff0f5 100%);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+    }
+
+    /* Decoraciones flotantes */
+    .decor-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      animation: riseHeart linear infinite;
+      opacity: 0;
+      filter: drop-shadow(0 1px 3px rgba(216, 27, 96, 0.25));
+    }
+
+    @keyframes riseHeart {
+      0%   { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+      8%   { opacity: 0.75; }
+      92%  { opacity: 0.5; }
+      100% { transform: translateY(-105vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: radial-gradient(circle, #fff 30%, var(--dorado) 70%, transparent 100%);
+      border-radius: 50%;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50%       { opacity: 1;   transform: scale(1.3); }
+    }
+
+    .deco-flower, .deco-star {
+      position: absolute;
+      opacity: 0.35;
+      animation: gentleSway 6s ease-in-out infinite;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-5deg) scale(1); }
+      50%       { transform: rotate(5deg) scale(1.05); }
+    }
+
+    /* Botón de música */
+    .music-fab {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(252,228,236,0.9));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--rosa-borde);
+      border-radius: 50px;
+      padding: 0.7rem 1.4rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--rosa-profundo);
+      cursor: pointer;
+      box-shadow: 0 6px 24px var(--sombra), 0 0 0 1px rgba(255,255,255,0.6) inset;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.4s ease;
+    }
+
+    .music-fab:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 32px rgba(173, 20, 87, 0.22);
+    }
+
+    .music-fab.playing {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.9);
+    }
+
+    .music-fab .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--rosa-romantico);
+      border-radius: 50%;
+      animation: pulseDot 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    /* Contenedor */
+    .wrapper {
+      position: relative;
+      z-index: 10;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 5rem;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1rem 2rem;
+      animation: fadeDown 1s ease-out;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.3rem;
+      color: var(--dorado);
+      margin-bottom: 0.75rem;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--rojo-suave);
+      line-height: 1.25;
+      animation: titleGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { text-shadow: 0 2px 16px rgba(198, 40, 90, 0.2); }
+      50%       { text-shadow: 0 2px 28px rgba(198, 40, 90, 0.45), 0 0 40px rgba(201, 168, 124, 0.25); }
+    }
+
+    .hero .subtitle {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.4rem, 4vw, 2.3rem);
+      color: var(--rosa-profundo);
+      margin-top: 1rem;
+    }
+
+    .hero-ornament {
+      margin-top: 1.25rem;
+      color: var(--dorado);
+      font-size: 1rem;
+      letter-spacing: 0.4rem;
+      opacity: 0.7;
+    }
+
+    /* Secciones glass */
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: clamp(1.75rem, 4vw, 2.5rem);
+      margin: 2.5rem 0;
+      box-shadow: 0 8px 36px var(--sombra);
+      transition: box-shadow 0.4s ease;
+    }
+
+    .glass-card:hover {
+      box-shadow: 0 12px 48px rgba(173, 20, 87, 0.16);
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      color: var(--rojo-suave);
+      text-align: center;
+      margin-bottom: 1.5rem;
+      animation: titleGlow 4s ease-in-out infinite;
+    }
+
+    .section-heading span {
+      color: var(--dorado);
+      font-size: 0.75em;
+      margin: 0 0.4rem;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 2rem 0;
+      color: var(--dorado);
+      font-size: 0.9rem;
+      letter-spacing: 0.35rem;
+      opacity: 0.65;
+    }
+
+    /* Poema */
+    .poem p {
+      font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+      font-style: italic;
+      text-align: center;
+      margin-bottom: 1rem;
+      line-height: 2;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .poem p.show { opacity: 1; transform: translateY(0); }
+
+    .poem .sign {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9rem;
+      color: var(--rosa-profundo);
+      text-align: center;
+      margin-top: 1.25rem;
+      font-style: normal;
+    }
+
+    /* ── Memoria: foto + tarjeta ── */
+    .memory-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1.5rem, 4vw, 2.5rem);
+      align-items: center;
+      margin: 3.5rem 0;
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .memory-section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .memory-section.reverse .polaroid-wrap { order: 2; }
+    .memory-section.reverse .text-card    { order: 1; }
+
+    /* Polaroid */
+    .polaroid-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 0.5rem;
+    }
+
+    .polaroid {
+      background: var(--blanco);
+      padding: 14px 14px 52px;
+      border: 2px solid var(--rosa-borde);
+      box-shadow:
+        0 2px 4px rgba(0,0,0,0.04),
+        0 8px 24px rgba(173, 20, 87, 0.14),
+        0 20px 50px rgba(0,0,0,0.08);
+      max-width: 340px;
+      width: 100%;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.45s ease, box-shadow 0.45s ease;
+      position: relative;
+    }
+
+    .polaroid::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(244, 194, 215, 0.4);
+      pointer-events: none;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04);
+      box-shadow:
+        0 4px 8px rgba(0,0,0,0.06),
+        0 16px 40px rgba(173, 20, 87, 0.22);
+      z-index: 5;
+    }
+
+    .polaroid .photo-area {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #faf8f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .polaroid:hover img { transform: scale(1.06); }
+
+    .polaroid .polaroid-label {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.35rem, 3vw, 1.65rem);
+      color: var(--rosa-profundo);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Tarjeta de texto */
+    .text-card {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: clamp(1.5rem, 3vw, 2rem);
+      box-shadow: 0 6px 28px var(--sombra);
+      position: relative;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .text-card::before {
+      content: '♥';
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      font-size: 1.4rem;
+      color: var(--rosa-borde);
+      opacity: 0.8;
+    }
+
+    .text-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 36px rgba(173, 20, 87, 0.18);
+    }
+
+    .text-card .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 700;
+      color: var(--rojo-suave);
+      margin-bottom: 0.6rem;
+    }
+
+    .text-card .card-quote {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
+      color: var(--rosa-profundo);
+      line-height: 1.5;
+    }
+
+    .text-card .card-deco {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--dorado);
+      letter-spacing: 0.2rem;
+      opacity: 0.7;
+    }
+
+    /* Tarjetas "Lo que más amo" */
+    .love-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .love-item {
+      background: linear-gradient(145deg, rgba(255,255,255,0.65), rgba(252,228,236,0.35));
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 16px;
+      padding: 1.25rem 0.75rem;
+      text-align: center;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+    }
+
+    .love-item.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .love-item:hover {
+      transform: translateY(-5px) scale(1.04);
+      box-shadow: 0 10px 28px rgba(173, 20, 87, 0.15);
+    }
+
+    .love-item .li-icon { font-size: 1.6rem; display: block; margin-bottom: 0.4rem; }
+
+    .love-item .li-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--rojo-suave);
+    }
+
+    /* Carta */
+    .letter p {
+      font-size: clamp(1.02rem, 2.3vw, 1.15rem);
+      margin-bottom: 1.1rem;
+      text-align: justify;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .letter p.show { opacity: 1; transform: translateY(0); }
+
+    .letter .closing-line {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.25rem, 3vw, 1.6rem);
+      font-weight: 700;
+      color: var(--rojo-suave);
+      text-align: center;
+      margin-top: 2rem;
+      animation: titleGlow 3.5s ease-in-out infinite;
+    }
+
+    .letter .signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.8rem, 4vw, 2.3rem);
+      color: var(--rosa-profundo);
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+
+    /* Reveal genérico */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    .footer-deco {
+      text-align: center;
+      padding: 2rem 0 1rem;
+      font-size: 1.6rem;
+      animation: gentleSway 4s ease-in-out infinite;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .memory-section,
+      .memory-section.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .memory-section.reverse .polaroid-wrap,
+      .memory-section.reverse .text-card { order: unset; }
+
+      .polaroid { max-width: 300px; }
+
+      .music-fab {
+        bottom: 1rem;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+      }
+
+      .music-fab:hover { transform: translateX(-50%) translateY(-3px) scale(1.03); }
+      .music-fab.playing { transform: translateX(-50%) scale(0.9); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decoraciones -->
+  <div class="decor-layer" id="decorLayer" aria-hidden="true"></div>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="cancion.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-fab" id="playBtn" aria-label="Reproducir música">
+    <span>💖 Reproducir</span>
+  </button>
+
+  <div class="wrapper">
+
+    <!-- Hero -->
+    <header class="hero">
+      <p class="hero-badge">Para mi niña favorita ✿</p>
+      <h1>Feliz Día de la Abogada para mi hermosa niña </h1>
+      <p class="subtitle">Con todo mi amor, de Jesús para Ashly ❤️</p>
+      <p class="hero-ornament">✦ ♥ ✦</p>
+    </header>
+
+    <!-- Poema -->
+    <section class="glass-card reveal" id="poemBlock">
+      <h2 class="section-heading"><span>♥</span> Un poema para ti <span>♥</span></h2>
+      <div class="poem" id="poem">
+        <p>Ashly, cariño, mi Ley, mi razón de ser —<br>capaz se me paso tu dia pero nunca es tarde.</p>
+        <p>Desde el primer instante en que cruzaste mi camino,<br>supe que en tus ojos encontré mi destino.<br>No fue casualidad: fue el universo escribiendo<br>la historia más hermosa que mi alma está viviendo.</p>
+        <p>Te vi crecer con fuerza, con pasión y con valentía,<br>enfrentando cada reto con tu noble gallardía.<br>Y hoy, al verte convertirte en abogada con orgullo,<br>mi corazón se llena de un amor que no tiene muro.</p>
+        <p>Admiro tu inteligencia, tu perseverancia sin igual,<br>la forma en que luchas por lo que es justo y legal.<br>Eres luz en la oscuridad, eres mi más grande orgullo —<br>mi Ley, mi vida, mi todo, mi amor más profundo.</p>
+        <p>Gracias por existir, por ser exactamente quien eres,<br>por cada sonrisa tuya que mi mundo revierte.<br>Gracias por elegirme, por quedarte a mi lado,<br>por construir conmigo un amor verdadero y sagrado.</p>
+        <p>Contigo aprenderé que el amor es compañía y paz,<br>es despertar cada mañana sabiendo que estás.<br>Es soñar despierto con un futuro hecho para los dos,<br>con cada risa, cada abrazo, cada instante de cariño.</p>
+        <p>Sueño con los días que vendrán, con nuestras vidas unidas,<br>con verte brillar siempre, con nuestras almas confundidas.<br>Eres mi hogar, mi paz, mi felicidad, mi eternidad —<br>la respuesta a cada oración que alguna vez elevé.</p>
+        <p>Te quiero y te adoro con la fuerza del océano y la calma del amanecer.<br>Eres y serás siempre mi bailarina favorita, mi niña, mi razón de ser.<br>Mi compañera, mi mejor amiga, mi futura enamorada—<br>la dueña de mi corazón, hoy y en cada hora.</p>
+        <p class="sign">— Con todo mi cariño, Jesús</p>
+      </div>
+    </section>
+
+    <p class="divider">✿ ♥ ✿</p>
+
+    <!-- Galería scrapbook -->
+    <div id="gallery">
+
+      <div class="memory-section" data-tilt="-3">
+        <div class="polaroid-wrap">
+          <div class="polaroid" style="--tilt:-3deg">
+            <div class="photo-area"><img src="imagen 1.jpg" alt="Ashly" loading="lazy"></div>
+            <p class="polaroid-label">Hermosa</p>
+          </div>
+        </div>
+        <div class="text-card">
+          <p class="card-title">Hermosa</p>
+          <p class="card-quote">Tu sonrisa ilumina mi vida.</p>
+          <p class="card-deco">✦ eres especial ✦</p>
+        </div>
+      </div>
+
+      <div class="memory-section reverse" data-tilt="2">
+        <div class="polaroid-wrap">
+          <div class="polaroid" style="--tilt:2deg">
+            <div class="photo-area"><img src="imagen 2.jpg" alt="Ashly" loading="lazy"></div>
+            <p class="polaroid-label">Mi princesa</p>
+          </div>
+        </div>
+        <div class="text-card">
+          <p class="card-title">Mi niña</p>
+          <p class="card-quote">Eres mi lugar favorito.</p>
+          <p class="card-deco">✦ te quiero ✦</p>
+        </div>
+      </div>
+
+      <div class="memory-section" data-tilt="-2">
+        <div class="polaroid-wrap">
+          <div class="polaroid" style="--tilt:-2deg">
+            <div class="photo-area"><img src="imagen 3.jpg" alt="Ashly" loading="lazy"></div>
+            <p class="polaroid-label">Mi oxígeno</p>
+          </div>
+        </div>
+        <div class="text-card">
+          <p class="card-title">Mi vida</p>
+          <p class="card-quote">Contigo todo es más bonito.</p>
+          <p class="card-deco">✦ mi todo ✦</p>
+        </div>
+      </div>
+
+      <div class="memory-section reverse" data-tilt="3">
+        <div class="polaroid-wrap">
+          <div class="polaroid" style="--tilt:3deg">
+            <div class="photo-area"><img src="imagen 4.jpg" alt="Ashly" loading="lazy"></div>
+            <p class="polaroid-label">Mi todo</p>
+          </div>
+        </div>
+        <div class="text-card">
+          <p class="card-title">Mi todo</p>
+          <p class="card-quote">Mi corazón te eligió.</p>
+          <p class="card-deco">✦ mi razón ✦</p>
+        </div>
+      </div>
+
+      <div class="memory-section" data-tilt="-1">
+        <div class="polaroid-wrap">
+          <div class="polaroid" style="--tilt:-1deg">
+            <div class="photo-area"><img src="imagen 5.jpg" alt="Ashly" loading="lazy"></div>
+            <p class="polaroid-label">Te adoro</p>
+          </div>
+        </div>
+        <div class="text-card">
+          <p class="card-title">Te quiero/p>
+          <p class="card-quote">Siempre tú, mi abogada favorita.</p>
+          <p class="card-deco">✦ mi luz ✦</p>
+        </div>
+      </div>
+
+      <div class="memory-section reverse" data-tilt="2">
+        <div class="polaroid-wrap">
+          <div class="polaroid" style="--tilt:2deg">
+            <div class="photo-area"><img src="imagen 6.jpg" alt="Ashly" loading="lazy"></div>
+            <p class="polaroid-label">Mi felicidad</p>
+          </div>
+        </div>
+        <div class="text-card">
+          <p class="card-title">Mi felicidad</p>
+          <p class="card-quote">Eres mi alegría diaria.</p>
+          <p class="card-deco">✦ mi compañera ✦</p>
+        </div>
+      </div>
+
+      <div class="memory-section" data-tilt="-3">
+        <div class="polaroid-wrap">
+          <div class="polaroid" style="--tilt:-3deg">
+            <div class="photo-area"><img src="imagen 7.jpg" alt="Ashly" loading="lazy"></div>
+            <p class="polaroid-label">Mi luz</p>
+          </div>
+        </div>
+        <div class="text-card">
+          <p class="card-title">Mi luz</p>
+          <p class="card-quote">Brillas incluso en mis días grises.</p>
+          <p class="card-deco">✦ eres especial ✦</p>
+        </div>
+      </div>
+
+      <div class="memory-section reverse" data-tilt="1">
+        <div class="polaroid-wrap">
+          <div class="polaroid" style="--tilt:1deg">
+            <div class="photo-area"><img src="imagen 8.jpg" alt="Ashly" loading="lazy"></div>
+            <p class="polaroid-label">Mi razón</p>
+          </div>
+        </div>
+        <div class="text-card">
+          <p class="card-title">Mi razón</p>
+          <p class="card-quote">Gracias por existir.</p>
+          <p class="card-deco">✦ mi mejor amiga ✦</p>
+        </div>
+      </div>
+
+      <div class="memory-section" data-tilt="-2">
+        <div class="polaroid-wrap">
+          <div class="polaroid" style="--tilt:-2deg">
+            <div class="photo-area"><img src="imagen 9.jpg" alt="Ashly" loading="lazy"></div>
+            <p class="polaroid-label">Mi compañera</p>
+          </div>
+        </div>
+        <div class="text-card">
+          <p class="card-title">Mi compañera</p>
+          <p class="card-quote">A tu lado quiero caminar.</p>
+          <p class="card-deco">✦ siempre tú ✦</p>
+        </div>
+      </div>
+
+      <div class="memory-section reverse" data-tilt="3">
+        <div class="polaroid-wrap">
+          <div class="polaroid" style="--tilt:3deg">
+            <div class="photo-area"><img src="imagen 10.jpg" alt="Ashly" loading="lazy"></div>
+            <p class="polaroid-label">Mi futura enamorada</p>
+          </div>
+        </div>
+        <div class="text-card">
+          <p class="card-title">Mi futura enamorada</p>
+          <p class="card-quote">Mi sueño más bonito eres tú.</p>
+          <p class="card-deco">✦ te adoro para siempre ✦</p>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="divider">✿ ♥ ✿</p>
+
+    <!-- Lo que más amo -->
+    <section class="glass-card reveal" id="loveBlock">
+      <h2 class="section-heading"><span>♥</span> Lo que más adoro de ti <span>♥</span></h2>
+      <div class="love-grid" id="loveGrid">
+        <div class="love-item" data-d="0"><span class="li-icon">😊</span><span class="li-text">Tu sonrisa</span></div>
+        <div class="love-item" data-d="80"><span class="li-icon">🧠</span><span class="li-text">Tu inteligencia</span></div>
+        <div class="love-item" data-d="160"><span class="li-icon">💛</span><span class="li-text">Tu noble corazón</span></div>
+        <div class="love-item" data-d="240"><span class="li-icon">💪</span><span class="li-text">Tu perseverancia</span></div>
+        <div class="love-item" data-d="320"><span class="li-icon">🍯</span><span class="li-text">Tu dulzura</span></div>
+        <div class="love-item" data-d="400"><span class="li-icon">💕</span><span class="li-text">Tu forma de amar</span></div>
+        <div class="love-item" data-d="480"><span class="li-icon">⚡</span><span class="li-text">Tu fuerza</span></div>
+        <div class="love-item" data-d="560"><span class="li-icon">🌹</span><span class="li-text">Tu belleza</span></div>
+        <div class="love-item" data-d="640"><span class="li-icon">👁️</span><span class="li-text">Tu mirada</span></div>
+        <div class="love-item" data-d="720"><span class="li-icon">✨</span><span class="li-text">Tu esencia</span></div>
+      </div>
+    </section>
+
+    <p class="divider">✿ ♥ ✿</p>
+
+    <!-- Carta final -->
+    <section class="glass-card reveal" id="letterBlock">
+      <h2 class="section-heading"><span>♥</span> Una carta para mi Ley <span>♥</span></h2>
+      <div class="letter" id="letter">
+        <p>Mi abogada Ashly,</p>
+        <p>Hoy escribo estas palabras con el corazón lleno de emoción, porque no hay día más especial para decirte todo lo que llevo guardado en el alma. Hoy celebramos tu día, el Día de la Abogada, y no puedo evitar sentir un orgullo inmenso al verte brillar en la profesión que elegiste con tanta pasión y dedicación.</p>
+        <p>Desde que entraste en mi vida, todo cambió de la manera más hermosa posible: poco a poco, con cada conversación, cada risa compartida, cada mirada que cruzaba la mía y me decía sin palabras que había encontrado a la persona con quien quería caminar el resto de mi existencia.</p>
+        <p>Te quieromás de lo que las palabras pueden expresar. Te quiero en tus días de luz y en tus momentos de duda. Te quiero cuando ríes sin control y cuando te concentras con esa mirada seria que me deja sin aliento. Cada versión tuya es la que elegí, la que adoro, la que atesoro. Eres mi amor, mi vida, mi todo.</p>
+        <p>Te admiro profundamente. Admiro tu inteligencia, tu perseverancia, tu noble corazón que siempre busca hacer el bien y defender lo justo. Eres exactamente el tipo de abogada que el mundo necesita, y exactamente la mujer que yo necesito. Eres especial de una forma que nadie más lo es.</p>
+        <p>Te agradezco por existir. Gracias por ser quien eres, por ser auténtica, genuina y maravillosamente tú. Gracias por cada mañana que me despierto sabiendo que eres parte de mi vida. Gracias por cada gesto de cariño que me hace sentir el hombre más afortunado del planeta.</p>
+        <p>Disfruto cada instante a tu lado. Me encantan nuestras conversaciones, nuestras caminatas de la mano, nuestras risas sin razón, nuestros silencios cómodos donde no hace falta decir nada. Disfruto verte estudiar, verte triunfar, verte soñar. Eres mi felicidad, mi luz, mi razón.</p>
+        <p>Me siento increíblemente orgulloso de verte crecer profesionalmente. He sido testigo de tus esfuerzos incansables, y hoy, al verte convertirte en abogada, siento que todo valió la pena. Eres mi orgullo, Ashly. Mi Ley favorita en todos los sentidos.</p>
+        <p>Sueño con nuestro futuro juntos: la casa que construiremos, las aventuras que viviremos, los proyectos que emprenderemos de la mano. Sueño con despertar a tu lado cada mañana. Sueño con el día en que pueda llamarte mi novia — mi futura novia, mi sueño más bonito.</p>
+        <p>Eres mi compañera, mi mejor amiga, mi confidente, mi amor eterno. Eres la calma en mis tormentas y la alegría en mis días soleados. Eres la razón por la que creo en el amor verdadero y en que algunas personas están hechas para quedarse juntas para siempre.</p>
+        <p>Ashly, mi abogada, mi niña favorita: hoy y siempre celebro quién eres, lo que has logrado y todo lo que aún está por venir. Que este día sea solo una muestra del amor infinito que siento por ti.</p>
+        <p class="closing-line">Feliz Día de la Abogada, mi abogada favorita ❤️</p>
+        <p class="signature">Con cariño infinito, Jesús.</p>
+      </div>
+    </section>
+
+    <p class="footer-deco">💕 ❤️ 💕</p>
+
+  </div>
+
+  <script>
+    /* ── Decoraciones: corazones, brillos, flores, estrellas ── */
+    (function buildDecor() {
+      const layer = document.getElementById('decorLayer');
+      const hearts = ['❤️','💕','💖','💗','♥'];
+      const flowers = ['🌸','🌷','✿','🌺'];
+      const stars = ['✦','✧','⭐'];
+
+      for (let i = 0; i < 22; i++) {
+        const h = document.createElement('span');
+        h.className = 'floating-heart';
+        h.textContent = hearts[i % hearts.length];
+        h.style.left = Math.random() * 100 + '%';
+        h.style.fontSize = (Math.random() * 16 + 11) + 'px';
+        h.style.animationDuration = (Math.random() * 10 + 12) + 's';
+        h.style.animationDelay = (Math.random() * 14) + 's';
+        layer.appendChild(h);
+      }
+
+      for (let i = 0; i < 30; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top = Math.random() * 100 + '%';
+        s.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        s.style.animationDelay = (Math.random() * 5) + 's';
+        layer.appendChild(s);
+      }
+
+      [[8,12,'🌸'],[88,18,'🌷'],[5,55,'✿'],[92,70,'🌺'],[15,85,'🌸'],[80,42,'🌷']].forEach(([l,t,icon]) => {
+        const f = document.createElement('span');
+        f.className = 'deco-flower';
+        f.textContent = icon;
+        f.style.left = l + '%';
+        f.style.top = t + '%';
+        f.style.fontSize = (Math.random() * 10 + 18) + 'px';
+        f.style.animationDelay = (Math.random() * 3) + 's';
+        layer.appendChild(f);
+      });
+
+      [[12,30,'✦'],[75,8,'✧'],[90,88,'⭐'],[20,72,'✦'],[60,92,'✧']].forEach(([l,t,icon]) => {
+        const st = document.createElement('span');
+        st.className = 'deco-star';
+        st.textContent = icon;
+        st.style.left = l + '%';
+        st.style.top = t + '%';
+        st.style.fontSize = (Math.random() * 8 + 14) + 'px';
+        st.style.color = 'var(--dorado)';
+        st.style.animationDelay = (Math.random() * 4) + 's';
+        layer.appendChild(st);
+      });
+    })();
+
+    /* ── Audio ── */
+    (function initAudio() {
+      const audio = document.getElementById('bgMusic');
+      const btn = document.getElementById('playBtn');
+      audio.volume = 0.65;
+
+      function playMusic() {
+        audio.play().then(() => {
+          btn.classList.add('playing');
+        }).catch(() => {
+          btn.classList.remove('playing');
+        });
+      }
+
+      btn.addEventListener('click', playMusic);
+
+      window.addEventListener('load', () => {
+        playMusic();
+      });
+
+      audio.addEventListener('play', () => btn.classList.add('playing'));
+      audio.addEventListener('pause', () => {
+        if (!audio.ended) btn.classList.remove('playing');
+      });
+    })();
+
+    /* ── Scroll reveal ── */
+    (function initReveal() {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('show');
+
+          if (entry.target.id === 'poemBlock') {
+            entry.target.querySelectorAll('.poem p').forEach((p, i) => {
+              setTimeout(() => p.classList.add('show'), i * 120);
+            });
+          }
+
+          if (entry.target.id === 'loveBlock') {
+            entry.target.querySelectorAll('.love-item').forEach(item => {
+              setTimeout(() => item.classList.add('show'), parseInt(item.dataset.d) || 0);
+            });
+          }
+
+          if (entry.target.id === 'letterBlock') {
+            entry.target.querySelectorAll('.letter p').forEach((p, i) => {
+              setTimeout(() => p.classList.add('show'), i * 90);
+            });
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.reveal, .memory-section').forEach(el => io.observe(el));
+    })();
+  </script>
+</body>
+</html>
